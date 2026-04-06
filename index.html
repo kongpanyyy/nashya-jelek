@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mintaa Maaff Yaaaa</title>
+  <link rel="icon" href="nashya crying.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fdf6f0;
+      --card: #fff8f4;
+      --rose: #e8526a;
+      --rose-dark: #c93c55;
+      --blush: #f9c4cf;
+      --peach: #fdddc8;
+      --text: #3a2530;
+      --muted: #9c7d88;
+      --shadow: rgba(232, 82, 106, 0.18);
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating petals background */
+    .petal {
+      position: fixed;
+      width: 12px; height: 16px;
+      background: var(--blush);
+      border-radius: 50% 0 50% 0;
+      opacity: 0;
+      animation: fall linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border-radius: 32px;
+      padding: 52px 44px 44px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 24px 64px var(--shadow), 0 0 0 1px rgba(232,82,106,0.08);
+      animation: rise 0.8s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(40px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Bouncing heart */
+    .heart-wrap {
+      font-size: 3.8rem;
+      animation: heartbeat 1.2s ease-in-out infinite;
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      14%      { transform: scale(1.22); }
+      28%      { transform: scale(1); }
+      42%      { transform: scale(1.16); }
+      70%      { transform: scale(1); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    h1 em { color: var(--rose); font-style: italic; }
+
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--blush), var(--rose), var(--blush));
+      margin: 18px auto;
+      border-radius: 2px;
+    }
+
+    p {
+      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.75;
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+
+    .letter {
+      background: linear-gradient(135deg, #fff5f8, #fff0eb);
+      border-left: 3px solid var(--blush);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 22px 0 28px;
+      text-align: left;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--text);
+      font-size: clamp(0.9rem, 2.2vw, 1rem);
+      line-height: 1.8;
+    }
+
+    /* Buttons */
+    .btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+      letter-spacing: 0.04em;
+      min-width: 130px;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, var(--rose), #f07090);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(232,82,106,0.35);
+    }
+    .btn-yes:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 14px 32px rgba(232,82,106,0.45);
+    }
+    .btn-yes:active { transform: scale(0.97); }
+
+    .btn-no {
+      background: transparent;
+      color: var(--muted);
+      border: 1.5px solid var(--blush);
+      transition: transform 0.2s ease, left 0.2s ease, top 0.2s ease, opacity 0.2s;
+      position: relative;
+    }
+    .btn-no:hover { border-color: var(--rose); color: var(--rose); }
+
+    /* Result screens */
+    .screen { display: none; }
+    .screen.active { display: block; animation: pop 0.5s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes pop {
+      from { opacity:0; transform:scale(0.88); }
+      to   { opacity:1; transform:scale(1); }
+    }
+
+    .emoji-big { font-size: 4rem; margin-bottom: 12px; }
+    .result-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    /* Confetti canvas */
+    #confetti { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:999; }
+
+    /* Responsive tweak */
+    @media (max-width: 400px) {
+      .card { padding: 36px 24px 32px; }
+      .btns { flex-direction: column; align-items: center; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- Petals -->
+<div id="petals"></div>
+
+<div class="card" id="mainCard">
+
+  <!-- Main screen -->
+  <div id="screenMain" class="screen active">
+    <div class="heart-wrap">💝</div>
+    <h1>Aku Minta <em>Maaf</em>,<br/>Sayang…</h1>
+    <div class="divider"></div>
+    <div class="letter">
+      "Aku tahu aku salah. Aku minta maaf yaaaa.
+      Kamu sangat berarti bagiku, dan aku tidak ingin kehilangan kamu.
+      Maukah kamu memaafkan aku?"
+    </div>
+    <p>Pilih jawaban kamu dengan jujur ❤️</p>
+    <div class="btns" id="btnGroup">
+      <button class="btn btn-yes" onclick="answerYes()">✨ Iya, Maaf Diterima</button>
+      <button class="btn btn-no" id="btnNo" onclick="handleNo()">Tidak</button>
+    </div>
+    <p id="noCounter" style="margin-top:14px;font-size:0.85rem;color:var(--blush);min-height:1.2em;"></p>
+  </div>
+
+  <!-- Yes screen -->
+  <div id="screenYes" class="screen">
+    <div class="emoji-big">🎉💕</div>
+    <h1 class="result-title">Terima Kasih, Sayang!</h1>
+    <div class="divider"></div>
+    <p style="margin-bottom:16px;">
+      Yeaayyy makasih bebee. Aku sayang kamu! Love Youu 💖
+    </p>
+    <div class="letter" style="text-align:center;">
+      "Nashya Jelek" 🌸
+    </div>
+  </div>
+
+  <!-- No screen (final) -->
+  <div id="screenNo" class="screen">
+    <div class="emoji-big"></div>
+    <h1 class="result-title">Tidak apa-apa…</h1>
+    <div class="divider"></div>
+    <p>
+      Aku mengerti. Mungkin kamu butuh waktu, dan aku akan menunggu.
+      Aku tetap di sini, dan perasaanku tidak pernah berubah. 💔
+    </p>
+    <div class="letter" style="text-align:center; margin-top:18px;">
+      "Ambil waktumu. Aku akan selalu di sini untukmu." 🕯️
+    </div>
+    <div class="btns" style="margin-top:24px;">
+      <button class="btn btn-yes" onclick="resetAll()">↩ Kembali</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  /* ── Petals ── */
+  const petalContainer = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `
+      left: ${Math.random() * 100}vw;
+      animation-duration: ${4 + Math.random() * 6}s;
+      animation-delay: ${Math.random() * 6}s;
+      width: ${8 + Math.random() * 10}px;
+      height: ${10 + Math.random() * 14}px;
+      opacity: ${0.4 + Math.random() * 0.5};
+    `;
+    petalContainer.appendChild(p);
+  }
+
+  /* ── No button escape ── */
+  let noCount = 0;
+  const messages = [
+    "Minta Maaf yaa bee",
+    "Plisss",
+    "Pliiss, ayo dong maafin aku~",
+    "Jahat jirr",
+    "Aku minta maaf yaa beee",
+    "PLEASEEEE ",
+  ];
+
+  function handleNo() {
+    noCount++;
+    const btn = document.getElementById('btnNo');
+    const counter = document.getElementById('noCounter');
+
+    if (noCount >= 7) {
+      showScreen('screenNo');
+      return;
+    }
+
+    counter.textContent = messages[Math.min(noCount - 1, messages.length - 1)];
+
+    // Escape the button randomly
+    const card = document.getElementById('mainCard');
+    const cardRect = card.getBoundingClientRect();
+    const maxX = cardRect.width - btn.offsetWidth - 20;
+    const maxY = 0;
+
+    const rx = (Math.random() - 0.5) * 220;
+    const ry = (Math.random() - 0.5) * 120;
+
+    btn.style.transform = `translate(${rx}px, ${ry}px)`;
+    btn.style.transition = 'transform 0.25s cubic-bezier(.22,1,.36,1)';
+
+    // Scale down the no button gradually
+    btn.style.opacity = Math.max(0.35, 1 - noCount * 0.1);
+    btn.style.fontSize = Math.max(0.6, 1 - noCount * 0.05) + 'rem';
+  }
+
+  /* ── Yes ── */
+  function answerYes() {
+    showScreen('screenYes');
+    launchConfetti();
+  }
+
+  /* ── Screens ── */
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function resetAll() {
+    noCount = 0;
+    const btn = document.getElementById('btnNo');
+    btn.style.transform = '';
+    btn.style.opacity = '';
+    btn.style.fontSize = '';
+    document.getElementById('noCounter').textContent = '';
+    showScreen('screenMain');
+  }
+
+  /* ── Confetti ── */
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ['#e8526a','#f9c4cf','#fdddc8','#f07090','#fff0eb','#ff9eb5'];
+    const pieces = Array.from({length: 120}, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      r: 4 + Math.random() * 7,
+      d: Math.random() * 80,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      tilt: Math.random() * 10 - 5,
+      tiltSpeed: 0.1 + Math.random() * 0.3,
+      speed: 1.5 + Math.random() * 3,
+    }));
+
+    let frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.y += p.speed;
+        p.tilt += p.tiltSpeed;
+        p.x += Math.sin(p.d + frame / 30) * 0.8;
+        if (p.y > canvas.height) { p.y = -10; p.x = Math.random() * canvas.width; }
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.r, p.r / 2, p.tilt, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      });
+      frame++;
+      if (frame < 300) requestAnimationFrame(draw);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    draw();
+  }
+</script>
+</body>
+</html>
